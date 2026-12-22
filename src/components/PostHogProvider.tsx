@@ -1,0 +1,25 @@
+"use client";
+
+import { useEffect } from "react";
+import posthog from "posthog-js";
+
+const POSTHOG_KEY =
+  process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+  "phc_woJ9RhBpkZC6RfysoqVfrqRz7yh3du2VmD8zcRrfDsqx";
+const POSTHOG_HOST =
+  process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
+
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    posthog.init(POSTHOG_KEY, {
+      api_host: POSTHOG_HOST,
+      person_profiles: "identified_only",
+      capture_pageview: true,
+      capture_pageleave: true,
+    });
+    posthog.register({ app: "hoerbiger-peoplepulse-ai" });
+  }, []);
+
+  return <>{children}</>;
+}
